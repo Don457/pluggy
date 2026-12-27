@@ -486,7 +486,7 @@ def test_wrapper_teardown_raising_stop_iteration() -> None:
     @hookimpl(wrapper=True)
     def wrap() -> Generator[None, object, None]:
         yield
-        raise StopIteration(42)
+        raise StopIteration(42)  # noqa: PLR1708
 
     @hookimpl
     def impl() -> int:
